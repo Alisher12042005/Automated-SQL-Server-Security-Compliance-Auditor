@@ -1,34 +1,74 @@
-# SQLServerSecurityAudit
-A script built for the SQL Server Community to allow simple security auditing of your SQL Servers.
+# SQL Server Security & Compliance Auditor
 
-So Far:
+A lightweight, T-SQL-driven auditing tool designed to inspect SQL Server instances, evaluate login security policies, and identify potential security vulnerabilities across databases, accounts, and server roles.
 
-2019-09-09
+---
 
-Well, some three years on...I've recindled this one. I've now added in qutie a few more things and got it running with a basic tabular out put. I'm looing into more and more secuity for this at the  momement and other methods of obtaining overall configuration information.
+## 📌 Overview
 
-No doubt this will end up in the dbatools.io tool set at some point...if someone doesnt' beat me to it :D
+Maintaining strong security controls and database hygiene is essential for protecting enterprise data. This project provides a consolidated T-SQL auditing script that queries SQL Server system catalog views, such as `sys.sql_logins`, `sys.database_principals`, and `sys.server_role_members`, to identify weak authentication policies, over-privileged accounts, and potential security risks.
 
-2016-09-20
-The script uses sys.sql_logins to check SQL Server logins with PASSWORD EQUAL to the login name, logins without CHECK_POLICY enabled and logins without CHECK_EXPIRATION enabled.
+### 🔍 Key Audit Capabilities
 
+* **Login Policy Enforcement:** Identifies SQL Server logins with `CHECK_POLICY` or `CHECK_EXPIRATION` disabled.
+* **Weak Credential Detection:** Flags accounts where passwords match the login name.
+* **Role & Privilege Inspection:** Audits elevated server and database permissions, including `sysadmin` role memberships.
+* **Consolidated Tabular Output:** Generates structured query results suitable for security reviews, automated logging, and export.
 
-Reference:
-https://msdn.microsoft.com/en-us/library/bb283235.aspx (Securing SQL Server)
+---
 
-Brain dump ... Road Map:
-Use T-SQL Scripts to audit the security of:
+## 🛠️ Technical Stack
 
-SQL Server Logins
+* **Language:** T-SQL (Transact-SQL)
+* **Target Environment:** Microsoft SQL Server
+* **Metadata Sources:**
 
-SQL Users
+  * `sys.sql_logins`
+  * `sys.database_principals`
+  * `sys.server_role_members`
 
-SQL Databases
+---
 
-SQL Jobs
+## 📂 Project Structure
 
-Bring scripts together to provide a uniform output with appropriate links for additional information.
-Build SSRS report over the top to allow scheduled reporting and auiditing.
-Wrap in PowerShell for simplistic multiple servers/instance audits.
-Query active directory policies against MS best practices to see if the accounts used for SQL Server are appropriatly configured.
-Check folder locations used by SQL server for permissions and potential risks.
+```text
+Automated-SQL-Server-Security-Compliance-Auditor/
+│
+├── SQLServerSecurityAudit.sql    # Primary T-SQL security auditing script
+├── LICENSE                       # MIT License
+└── README.md                     # Project documentation
+```
+
+---
+
+## 🚀 Quick Start
+
+1. **Connect:** Open SQL Server Management Studio (SSMS) or Azure Data Studio and connect to your SQL Server instance.
+
+2. **Execute:** Run `SQLServerSecurityAudit.sql` using an account with sufficient permissions, such as `VIEW SERVER STATE` or `sysadmin`, depending on the audit checks being performed.
+
+3. **Review:** Inspect the generated query results for flagged security risks, policy violations, and privileged account configurations.
+
+---
+
+## 🗺️ Future Roadmap
+
+* [ ] Add PowerShell wrappers for multi-instance remote auditing.
+* [ ] Implement SQL Server Agent job configuration and history checks.
+* [ ] Integrate Power BI dashboard templates for visual compliance reporting.
+* [ ] Add Active Directory account policy verification against Microsoft security best practices.
+* [ ] Generate automated audit reports for easier compliance tracking.
+
+---
+
+## 📄 References & Resources
+
+* [Microsoft Docs: Securing SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/security/securing-sql-server)
+* [Microsoft Docs: sys.sql_logins](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-sql-logins-transact-sql)
+* [Microsoft Docs: Server-Level Roles](https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/server-level-roles)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
